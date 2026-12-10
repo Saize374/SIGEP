@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGEP - Registar movimentação</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><a class="salto" href="#conteudo">Saltar para o conteúdo</a>
+<nav id="menu" class="menu"></nav>
+<main id="conteudo">
+  <header class="cabeca"><h1>Registar movimentação</h1>
+    <p>Entradas, solturas e transferências. Para consultar reclusos, use o menu «Consultar reclusos».</p></header>
+
+  <form id="mov" class="painel">
+    <h2>Nova movimentação</h2>
+    <p class="suave">O registo fica pendente até outro utilizador o confirmar.</p>
+    <div class="grelha">
+      <div class="campo largo"><label for="tipo">O que quer registar?</label>
+        <select id="tipo" name="tipo" required><option value="">Escolha uma opção...</option>
+          <option value="ENTRADA">Entrada de recluso</option><option value="TRANSFERENCIA_RECEBIDA">Transferência recebida</option>
+          <option value="SOLTURA">Soltura</option><option value="TRANSFERENCIA_ENVIADA">Transferência enviada</option></select></div>
+
+      <div id="dadosEntrada" class="bloco largo" hidden>
+        <h3>Dados do recluso</h3>
+        <div class="grelha">
+          <div class="campo"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="off"></div>
+          <div class="campo"><label for="dataNascimento">Data de nascimento</label><input id="dataNascimento" name="dataNascimento" type="date"></div>
+          <div class="campo"><label for="numeroProcesso">Número de processo</label><input id="numeroProcesso" name="numeroProcesso" autocomplete="off" placeholder="Ex.: 2026/00123"></div>
+          <div class="campo"><label for="crime">Crime</label><input id="crime" name="crime" autocomplete="off"></div>
+          <div class="campo largo"><label for="tribunal">Tribunal</label><input id="tribunal" name="tribunal" autocomplete="off"></div>
+        </div>
+      </div>
+
+      <div id="camSec" class="bloco largo" hidden>
+        <h3>Fotografia do recluso (obrigatória)</h3>
+        <p class="suave">Carregue um ficheiro (JPEG ou PNG, até 5 MB) ou tire a fotografia com a câmara. Fica guardada na base de dados.</p>
+        <div id="zonaFoto" class="zona-foto" tabindex="0" role="button" aria-label="Carregar fotografia do recluso">
+          <input id="fotoInput" type="file" accept="image/jpeg,image/png" hidden>
+          <div id="zonaFotoVazia" class="zona-foto-vazia">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <strong>Clique para carregar ou arraste a fotografia para aqui</strong><span>JPEG ou PNG, até 5 MB.</span>
+          </div>
+          <div id="zonaFotoPrevia" class="zona-foto-previa" hidden>
+            <img id="fotoPreview" alt="Pré-visualização da fotografia">
+            <button type="button" id="removerFoto" class="btn btn-perigo btn-peq">Remover fotografia</button>
+          </div>
+        </div>
+        <video id="video" autoplay playsinline muted hidden></video><canvas id="canvas" hidden></canvas>
+        <div class="acoes"><button type="button" id="ligar" class="btn btn-sec">Usar a câmara</button>
+          <button type="button" id="capturar" class="btn" hidden>Tirar fotografia</button></div>
+      </div>
+
+      <div class="campo largo" id="selSec" hidden><label for="reclusoId">Recluso escolhido</label>
+        <input id="reclusoId" name="reclusoId" placeholder="Escolha um recluso na página Consultar reclusos" readonly>
+        <output id="selecionado" class="ajuda" for="reclusoId"></output></div>
+
+      <div class="campo largo"><label for="documento" id="docLbl">Documento</label>
+        <input id="documento" name="documento" type="file" accept="image/jpeg,image/png,application/pdf">
+        <span class="ajuda">Formatos aceites: PDF, JPEG ou PNG, até 5 MB.</span></div>
+      <div class="campo"><label for="origemDestino">Origem ou destino</label><input id="origemDestino" name="origemDestino" autocomplete="off"></div>
+      <div class="campo"><label for="motivo">Motivo</label><input id="motivo" name="motivo" autocomplete="off"></div>
+    </div>
+    <div id="msg" class="mensagem" role="status" aria-live="polite"></div>
+    <div class="acoes topo-acoes"><button class="btn" id="registar">Registar movimentação</button></div>
+  </form>
+</main>
+<script src="js/api.js"></script><script src="js/reclusos.js"></script></body></html>
