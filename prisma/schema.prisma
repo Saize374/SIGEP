@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Perfil {
+  ADMIN
+  DIRETOR
+  AGENTE
+  CONSULTA
+}
+enum SituacaoRecluso {
+  PENDENTE_ADMISSAO
+  PRESENTE
+  SOLTO
+  TRANSFERIDO
+}
+enum TipoMov {
+  ENTRADA
+  SOLTURA
+  TRANSFERENCIA_ENVIADA
+  TRANSFERENCIA_RECEBIDA
+}
+enum EstadoMov {
+  PENDENTE
+  CONFIRMADA
+  REJEITADA
+}
+
+model Estabelecimento {
+  id        Int       @id @default(autoincrement())
+  nome      String
+  provincia String?
+  blocos    Bloco[]
+  reclusos  Recluso[]
+  usuarios  Usuario[]
+}
+
+model Bloco {
+  id                Int             @id @default(autoincrement())
+  nome              String
+  estabelecimentoId Int
+  estabelecimento   Estabelecimento @relation(fields: [estabelecimentoId], references: [id])
+  celas             Cela[]
+}
+
+model Cela {
+  id         Int       @id @default(autoincrement())
+  codigo     String
+  capacidade Int       @default(10)
+  blocoId    Int
+  bloco      Bloco     @relation(fields: [blocoId], references: [id])
+  reclusos   Recluso[]
+}
+
+model Usuario {
+  id                Int             @id @default(autoincrement())
+  nome              String
+  username          String          @unique
+  senhaHash         String
+  perfil            Perfil
+  ativo             Boolean         @default(true)
+  estabelecimentoId Int
+  estabelecimento   Estabelecimento @relation(fields: [estabelecimentoId], references: [id])
+  criadoEm          DateTime        @default(now())
+  registadas        Movimentacao[]  @relation("registante")
+  aprovadas         Movimentacao[]  @relation("aprovador")
+  auditorias        Auditoria[]
+}
+
+model Recluso {
+  id                Int             @id @default(autoincrement())
+  codigo            String          @unique
+  nome              String
+  dataNascimento    DateTime?
+  // Fotografia guardada no PostgreSQL (coluna bytea)
+  fotoNome          String?
+  fotoMime          String?
+  fotoDados         Bytes?
+  situacao          SituacaoRecluso @default(PENDENTE_ADMISSAO)
+  estabelecimentoId Int
+  estabelecimento   Estabelecimento @relation(fields: [estabelecimentoId], references: [id])
+  celaId            Int?
+  cela              Cela?           @relation(fields: [celaId], references: [id])
+  criadoEm          DateTime        @default(now())
+  atualizadoEm      DateTime        @updatedAt
+  processos         Processo[]
+  movimentacoes     Movimentacao[]
+  documentos        Documento[]
+}
+
+model Processo {
+  id        Int     @id @default(autoincrement())
+  numero    String
+  tribunal  String?
+  crime     String?
+  pena      String?
+  reclusoId Int
+  recluso   Recluso @relation(fields: [reclusoId], references: [id], onDelete: Cascade)
+}
+
+model Movimentacao {
+  id            Int       @id @default(autoincrement())
+  tipo          TipoMov
+  estado        EstadoMov @default(PENDENTE)
+  reclusoId     Int
+  recluso       Recluso   @relation(fields: [reclusoId], references: [id], onDelete: Cascade)
+  origemDestino String?
+  motivo        String?
+  registadoPorId Int
+  registadoPor  Usuario   @relation("registante", fields: [registadoPorId], references: [id])
+  aprovadoPorId Int?
+  aprovadoPor   Usuario?  @relation("aprovador", fields: [aprovadoPorId], references: [id])
+  criadoEm      DateTime  @default(now())
+  confirmadoEm  DateTime?
+  documentos    Documento[]
+}
+
+model Documento {
+  id             Int           @id @default(autoincrement())
+  reclusoId      Int
+  recluso        Recluso       @relation(fields: [reclusoId], references: [id], onDelete: Cascade)
+  movimentacaoId Int?
+  movimentacao   Movimentacao? @relation(fields: [movimentacaoId], references: [id], onDelete: Cascade)
+  tipo           String
+  nome           String
+  mime           String
+  tamanho        Int           @default(0)
+  // Conteúdo do ficheiro guardado no PostgreSQL (coluna bytea)
+  dados          Bytes?
+  criadoEm       DateTime      @default(now())
+}
+
+model Auditoria {
+  id         Int      @id @default(autoincrement())
+  usuarioId  Int?
+  usuario    Usuario? @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
+  acao       String
+  entidade   String
+  entidadeId Int?
+  detalhe    String?
+  ip         String?
+  criadoEm   DateTime @default(now())
+}
+
+// Tabela usada pelo connect-pg-simple (sessões de login). Gerida pelo Prisma para não haver "drift".
+model Sessao {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
+  @@map("sessoes")
+}

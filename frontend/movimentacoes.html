@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGEP - Movimentações</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><a class="salto" href="#conteudo">Saltar para o conteúdo</a>
+<nav id="menu" class="menu"></nav>
+<main id="conteudo">
+  <header class="cabeca"><h1>Movimentações</h1>
+    <p id="ajudaPagina">Entradas, solturas e transferências. Cada registo conta logo para o total.</p></header>
+  <div class="barra"><div class="campo"><label for="estado">Mostrar</label>
+    <select id="estado"><option value="">Todas</option><option value="CONFIRMADA">Confirmadas</option>
+      <option value="PENDENTE">À espera de confirmação</option><option value="REJEITADA">Rejeitadas</option></select></div></div>
+  <div id="msg" class="mensagem" role="alert" data-tipo="erro"></div>
+  <div class="tabela-caixa"><table id="lista">
+    <thead><tr><th scope="col">Data</th><th scope="col">Tipo</th><th scope="col">Recluso</th><th scope="col">Registado por</th><th scope="col">Estado</th><th scope="col">Documentos</th><th scope="col">Ações</th></tr></thead>
+    <tbody></tbody></table></div>
+</main>
+<script src="js/api.js"></script><script src="js/movimentacoes.js"></script></body></html>
