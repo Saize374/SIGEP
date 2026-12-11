@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGEP - Ficha do recluso</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><a class="salto" href="#conteudo">Saltar para o conteúdo</a>
+<nav id="menu" class="menu"></nav>
+<main id="conteudo">
+  <header class="cabeca">
+    <p><a href="consulta.html">&larr; Voltar à lista de reclusos</a></p>
+    <h1 id="titulo">Ficha do recluso</h1>
+    <p id="sub" class="suave"></p>
+  </header>
+  <div id="erro" class="mensagem" role="alert" data-tipo="erro"></div>
+  <div id="ficha" hidden>
+    <section class="painel ficha-topo" aria-label="Dados do recluso">
+      <div class="ficha-foto">
+        <img id="foto" alt="Fotografia do recluso" hidden>
+        <div id="semFoto" class="sem-foto-grande" hidden>Sem fotografia</div>
+      </div>
+      <dl class="ficha-dados">
+        <div><dt>Código</dt><dd id="fCodigo" class="codigo"></dd></div>
+        <div><dt>Nome completo</dt><dd id="fNome"></dd></div>
+        <div><dt>Data de nascimento</dt><dd id="fNasc"></dd></div>
+        <div><dt>Situação</dt><dd id="fSituacao"></dd></div>
+        <div><dt>Sexo</dt><dd id="fSexo"></dd></div>
+        <div><dt>Nacionalidade</dt><dd id="fNac"></dd></div>
+        <div><dt>Situação jurídica</dt><dd id="fRegime"></dd></div>
+        <div><dt>Estabelecimento</dt><dd id="fEstab"></dd></div>
+        <div><dt>Bloco / cela</dt><dd id="fCela"></dd></div>
+        <div><dt>Registado em</dt><dd id="fCriado"></dd></div>
+        <div><dt>Atualizado em</dt><dd id="fAtualizado"></dd></div>
+      </dl>
+      <div class="acoes" id="acoesFicha" hidden><a id="btnSaida" class="btn btn-sec" href="#">Registar saída</a></div>
+    </section>
+
+    <section class="painel" aria-labelledby="tProc">
+      <h2 id="tProc">Processos</h2>
+      <div class="tabela-caixa"><table id="proc">
+        <thead><tr><th scope="col">Número</th><th scope="col">Tribunal</th><th scope="col">Crime</th><th scope="col">Pena</th></tr></thead>
+        <tbody></tbody></table></div>
+
+      <form id="formJuridico" class="bloco" hidden>
+        <h3>Julgamento e pena</h3>
+        <p class="suave">Quando o recluso for julgado, passe-o a «Condenado» e indique a pena.</p>
+        <div class="grelha">
+          <div class="campo"><label for="jRegime">Situação jurídica</label>
+            <select id="jRegime" name="regime"><option value="PREVENTIVO">Preventivo (ainda não julgado)</option><option value="CONDENADO">Condenado (julgado)</option></select></div>
+          <div class="campo" id="cxJProc"><label for="jProc">Processo</label><select id="jProc" name="processoId"></select></div>
+          <div class="campo largo" id="cxJPena"><label for="jPena">Pena aplicada</label>
+            <input id="jPena" name="pena" maxlength="300" autocomplete="off" placeholder="Ex.: 8 anos de prisão maior"></div>
+          <div class="campo" id="cxJNum" hidden><label for="jNum">Número do novo processo</label><input id="jNum" name="numero" maxlength="60" autocomplete="off"></div>
+          <div class="campo" id="cxJTrib" hidden><label for="jTrib">Tribunal</label><input id="jTrib" name="tribunal" maxlength="150" autocomplete="off"></div>
+        </div>
+        <div id="msgJ" class="mensagem" role="status" aria-live="polite"></div>
+        <div class="acoes"><button class="btn" id="gravarJ">Guardar</button></div>
+      </form>
+    </section>
+
+    <section class="painel" aria-labelledby="tHist">
+      <h2 id="tHist">Histórico de movimentações</h2>
+      <p class="suave">Todas as movimentações: confirmadas, pendentes ou rejeitadas.</p>
+      <div class="tabela-caixa"><table id="hist">
+        <thead><tr><th scope="col">Data</th><th scope="col">Tipo</th><th scope="col">Estado</th><th scope="col">Registado por</th><th scope="col">Confirmado por</th><th scope="col">Origem/destino</th><th scope="col">Motivo / pena</th><th scope="col">Documentos</th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+
+    <section class="painel" aria-labelledby="tDocs" id="secDocs">
+      <h2 id="tDocs">Documentos</h2>
+      <p class="suave">Abrir um documento fica registado na auditoria.</p>
+      <div class="tabela-caixa"><table id="docs">
+        <thead><tr><th scope="col">Tipo</th><th scope="col">Ficheiro</th><th scope="col">Tamanho</th><th scope="col">Carregado em</th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+  </div>
+</main>
+<script src="js/api.js"></script><script src="js/recluso.js"></script></body></html>

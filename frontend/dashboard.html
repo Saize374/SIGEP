@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGEP - Início</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><a class="salto" href="#conteudo">Saltar para o conteúdo</a>
+<nav id="menu" class="menu"></nav>
+<main id="conteudo">
+  <header class="cabeca"><h1 id="saudacao">Início</h1><p id="data" class="suave"></p></header>
+  <div id="erro" class="mensagem" role="alert" data-tipo="erro"></div>
+  <div id="conteudo-dados" hidden>
+    <section class="resumo" aria-label="Resumo">
+      <div class="painel"><h2>Reclusos presentes</h2><div class="numero" id="presentes">0</div>
+        <p class="suave">Total no estabelecimento neste momento.</p></div>
+      <div class="painel" id="cxPendentes"></div>
+    </section>
+    <section class="painel" aria-labelledby="tMes"><h2 id="tMes">Movimento do mês</h2>
+      <p class="suave">Só as movimentações confirmadas entram nesta conta.</p>
+      <ul class="livro" id="livro"></ul>
+      <p class="nota-rodape">Total = total no início do mês + entradas e transferências recebidas − solturas e transferências enviadas.</p></section>
+    <section class="painel" aria-labelledby="tAtalhos"><h2 id="tAtalhos">O que quer fazer?</h2>
+      <div class="atalhos" id="atalhos"></div></section>
+  </div>
+</main>
+<script src="js/api.js"></script><script src="js/dashboard.js"></script></body></html>

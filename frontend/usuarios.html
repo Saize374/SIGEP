@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGEP - Utilizadores</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><a class="salto" href="#conteudo">Saltar para o conteúdo</a>
+<nav id="menu" class="menu"></nav>
+<main id="conteudo">
+  <header class="cabeca"><h1>Utilizadores</h1>
+    <p>Crie contas, desative quem já não trabalha no sistema e defina o que cada pessoa pode fazer.</p></header>
+  <form id="novo" class="painel">
+    <h2>Novo utilizador</h2>
+    <div class="grelha">
+      <div class="campo"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="off" required></div>
+      <div class="campo"><label for="username">Nome de utilizador</label><input id="username" name="username" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <span class="ajuda">Só letras minúsculas. É com este nome que a pessoa entra.</span></div>
+      <div class="campo"><label for="perfil">Perfil</label>
+        <select id="perfil" name="perfil"><option value="AGENTE">Agente: regista movimentações</option><option value="DIRETOR">Diretor: regista e confirma</option>
+          <option value="CONSULTA">Consulta: só pode ver</option><option value="ADMIN">Administrador: acesso total</option></select></div>
+      <div class="campo"><label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="new-password" minlength="10" required>
+        <span class="ajuda">Mínimo de 10 caracteres.</span></div>
+    </div>
+    <div id="msg" class="mensagem" role="status" aria-live="polite"></div>
+    <div class="acoes topo-acoes"><button class="btn">Criar utilizador</button></div>
+  </form>
+  <h2 class="titulo-sec">Utilizadores existentes</h2>
+  <div class="tabela-caixa"><table id="lista">
+    <thead><tr><th scope="col">Nome</th><th scope="col">Utilizador</th><th scope="col">Perfil</th><th scope="col">Estado</th><th scope="col">Ações</th></tr></thead>
+    <tbody></tbody></table></div>
+</main>
+<script src="js/api.js"></script><script src="js/usuarios.js"></script></body></html>
