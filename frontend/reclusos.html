@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGEP - Registar movimentação</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><a class="salto" href="#conteudo">Saltar para o conteúdo</a>
+<nav id="menu" class="menu"></nav>
+<main id="conteudo">
+  <header class="cabeca"><h1>Registar movimentação</h1>
+    <p>Entradas, solturas e transferências. Para consultar reclusos, use o menu «Consultar reclusos».</p></header>
+
+  <form id="mov" class="painel">
+    <h2>Nova movimentação</h2>
+    <p class="suave">O registo conta logo para o total. Escolha o motivo da entrada ou saída: fica guardado no registo do recluso.</p>
+    <div class="grelha">
+      <div class="campo largo"><label for="tipo">O que quer registar?</label>
+        <select id="tipo" name="tipo" required><option value="">Escolha uma opção...</option>
+          <option value="ENTRADA">Entrada de recluso</option><option value="TRANSFERENCIA_RECEBIDA">Transferência recebida</option>
+          <option value="SOLTURA">Soltura</option><option value="TRANSFERENCIA_ENVIADA">Transferência enviada</option></select></div>
+
+      <div id="dadosEntrada" class="largo" hidden>
+        <p class="suave">Os campos com <span class="obrig-ex">*</span> são obrigatórios. Os restantes são opcionais: preencha o que souber.</p>
+
+        <div class="bloco"><h3>1. Identificação pessoal</h3><div class="grelha">
+          <div class="campo largo"><label for="nome" class="obrig">Nome completo</label><input id="nome" name="nome" type="text" autocomplete="off" maxlength="500" data-ent="1"></div>
+          <div class="campo"><label for="alcunha">Conhecido por (alcunha)</label><input id="alcunha" name="alcunha" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="bi">B.I.</label><input id="bi" name="bi" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="nuit">NUIT</label><input id="nuit" name="nuit" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="outroDoc">Outro documento</label><input id="outroDoc" name="outroDoc" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="pai">Pai</label><input id="pai" name="pai" type="text" autocomplete="off" maxlength="150"><span class="ajuda">Indique pelo menos o pai ou a mãe.</span></div>
+          <div class="campo"><label for="mae">Mãe</label><input id="mae" name="mae" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="dataNascimento" class="obrig">Data de nascimento</label><input id="dataNascimento" name="dataNascimento" type="date" autocomplete="off" maxlength="150" data-ent="1"></div>
+          <div class="campo"><label for="idadeCalc">Idade (calculada)</label><input id="idadeCalc" name="idadeCalc" type="text" autocomplete="off" maxlength="150" readonly tabindex="-1"></div>
+          <div class="campo"><label for="sexo" class="obrig">Sexo</label><select id="sexo" name="sexo" data-ent="1"><option value="">Escolha...</option><option value="MASCULINO">Masculino</option><option value="FEMININO">Feminino</option></select></div>
+          <div class="campo"><label for="naturalidade" class="obrig">Naturalidade</label><input id="naturalidade" name="naturalidade" type="text" autocomplete="off" maxlength="150" data-ent="1"></div>
+          <div class="campo"><label for="nacionalidade" class="obrig">Nacionalidade</label><input id="nacionalidade" name="nacionalidade" type="text" autocomplete="off" maxlength="150" data-ent="1" list="listaNac" value="Moçambicana"><span class="ajuda">Define automaticamente «nacional» ou «estrangeiro» nos totais.</span></div>
+          <div class="campo"><label for="estadoCivil">Estado civil</label><select id="estadoCivil" name="estadoCivil"><option value="">Escolha...</option><option value="Solteiro(a)">Solteiro(a)</option><option value="Casado(a)">Casado(a)</option><option value="União de facto">União de facto</option><option value="Divorciado(a)">Divorciado(a)</option><option value="Viúvo(a)">Viúvo(a)</option></select></div>
+          <div class="campo"><label for="corPele">Cor da pele</label><select id="corPele" name="corPele"><option value="">Escolha...</option><option value="Negra/Preta">Negra/Preta</option><option value="Branca">Branca</option><option value="Amarela">Amarela</option><option value="Outra">Outra</option></select></div>
+          <div class="campo"><label for="dependentes">N.º de dependentes</label><input id="dependentes" name="dependentes" type="number" autocomplete="off" maxlength="150" min="0" max="99"></div>
+        </div></div>
+        <div class="bloco"><h3>Residência e contactos</h3><div class="grelha">
+          <div class="campo"><label for="provincia" class="obrig">Província</label><input id="provincia" name="provincia" type="text" autocomplete="off" maxlength="150" data-ent="1"></div>
+          <div class="campo"><label for="distrito" class="obrig">Distrito / Cidade</label><input id="distrito" name="distrito" type="text" autocomplete="off" maxlength="150" data-ent="1"></div>
+          <div class="campo"><label for="bairro" class="obrig">Bairro</label><input id="bairro" name="bairro" type="text" autocomplete="off" maxlength="150" data-ent="1"></div>
+          <div class="campo"><label for="rua">Av./Rua</label><input id="rua" name="rua" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="quarteirao">Quarteirão</label><input id="quarteirao" name="quarteirao" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="celula">Célula</label><input id="celula" name="celula" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="casaNumero">Casa n.º</label><input id="casaNumero" name="casaNumero" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="telefones">Telefones</label><input id="telefones" name="telefones" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="refFamiliar">Referência familiar</label><input id="refFamiliar" name="refFamiliar" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="refContacto">Contacto da referência</label><input id="refContacto" name="refContacto" type="text" autocomplete="off" maxlength="150"></div>
+        </div></div>
+        <div class="bloco"><h3>2. Internamento</h3><div class="grelha">
+          <div class="campo"><label for="numeroRegisto" class="obrig">N.º de registo</label><input id="numeroRegisto" name="numeroRegisto" type="text" autocomplete="off" maxlength="150" data-ent="1" placeholder="Ex.: Fl 3356, V.19.2026"></div>
+          <div class="campo"><label for="autoridadeInternar" class="obrig">Autoridade que manda internar</label><input id="autoridadeInternar" name="autoridadeInternar" type="text" autocomplete="off" maxlength="150" data-ent="1"></div>
+          <div class="campo"><label for="pessoaAcompanhou">Pessoa que acompanhou</label><input id="pessoaAcompanhou" name="pessoaAcompanhou" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="dataDetencao" class="obrig">Data de detenção</label><input id="dataDetencao" name="dataDetencao" type="date" autocomplete="off" maxlength="150" data-ent="1"></div>
+          <div class="campo"><label for="localDetencao" class="obrig">Local de detenção</label><input id="localDetencao" name="localDetencao" type="text" autocomplete="off" maxlength="150" data-ent="1"></div>
+          <div class="campo"><label for="juizInternamento">Nome do juiz</label><input id="juizInternamento" name="juizInternamento" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo largo"><label for="circunstancias">Circunstâncias de detenção</label><input id="circunstancias" name="circunstancias" type="text" autocomplete="off" maxlength="500"></div>
+        </div></div>
+        <div class="bloco"><h3>3. Processo</h3><div class="grelha">
+          <div class="campo largo"><label for="regime" class="obrig">Situação jurídica</label><select id="regime" name="regime" data-ent="1"><option value="PREVENTIVO">Preventivo (ainda não julgado)</option><option value="CONDENADO">Condenado (julgado)</option></select><span class="ajuda">Fica guardada na ficha e entra nos totais da página inicial.</span></div>
+          <div class="campo"><label for="numeroProcesso" class="obrig">N.º de processo</label><input id="numeroProcesso" name="numeroProcesso" type="text" autocomplete="off" maxlength="150" data-ent="1" placeholder="Ex.: Auto de denúncia n.º 737/2026"></div>
+          <div class="campo"><label for="formaProcesso">Forma de processo</label><input id="formaProcesso" name="formaProcesso" type="text" autocomplete="off" maxlength="150"></div>
+          <div class="campo"><label for="crime" class="obrig">Crime</label><input id="crime" name="crime" type="text" autocomplete="off" maxlength="150" data-ent="1"></div>
+          <div class="campo"><label for="tribunal" class="obrig">Tribunal</label><input id="tribunal" name="tribunal" type="text" autocomplete="off" maxlength="150" data-ent="1"></div>
+          <div class="campo" id="cx_dataJulgamento" hidden><label for="dataJulgamento" class="obrig">Data de julgamento</label><input id="dataJulgamento" name="dataJulgamento" type="date" autocomplete="off" maxlength="150" data-cond="1"></div>
+          <div class="campo" id="cx_autoridadeJulgou" hidden><label for="autoridadeJulgou" class="obrig">Autoridade que julgou</label><input id="autoridadeJulgou" name="autoridadeJulgou" type="text" autocomplete="off" maxlength="150" data-cond="1"></div>
+          <div class="campo" id="cx_juizJulgamento" hidden><label for="juizJulgamento" class="obrig">Nome do juiz (julgamento)</label><input id="juizJulgamento" name="juizJulgamento" type="text" autocomplete="off" maxlength="150" data-cond="1"></div>
+          <div class="campo" id="cx_sentenca" hidden><label for="sentenca" class="obrig">Sentença</label><input id="sentenca" name="sentenca" type="text" autocomplete="off" maxlength="150" data-cond="1"></div>
+          <div class="campo" id="cx_penaPrisao" hidden><label for="penaPrisao" class="obrig">Pena de prisão (dias, meses/anos)</label><input id="penaPrisao" name="penaPrisao" type="text" autocomplete="off" maxlength="150" data-cond="1" placeholder="Ex.: 8 anos de prisão maior"></div>
+          <div class="campo" id="cx_penaMulta" hidden><label for="penaMulta" class="obrig">Pena de multa</label><input id="penaMulta" name="penaMulta" type="text" autocomplete="off" maxlength="150" data-cond="1"></div>
+          <div class="campo" id="cx_dps" hidden><label for="dps" class="obrig">DPS</label><input id="dps" name="dps" type="text" autocomplete="off" maxlength="150" data-cond="1"></div>
+          <div class="campo" id="cx_dpsn" hidden><label for="dpsn" class="obrig">DPSN</label><input id="dpsn" name="dpsn" type="text" autocomplete="off" maxlength="150" data-cond="1"></div>
+        </div></div>
+      </div>
+
+      <div id="camSec" class="bloco largo" hidden>
+        <h3>Fotografias do recluso</h3>
+        <p class="suave">Frente, lado esquerdo e lado direito são obrigatórias. A de cicatrizes ou tatuagens é opcional. JPEG ou PNG, até 5 MB cada. Carregue um ficheiro, arraste-o ou use a câmara.</p>
+        <div class="fotos-grelha" id="fotosGrelha"></div>
+        <video id="video" autoplay playsinline muted hidden></video><canvas id="canvas" hidden></canvas>
+        <div class="acoes"><button type="button" id="capturar" class="btn" hidden>Tirar fotografia</button>
+          <button type="button" id="fecharCam" class="btn btn-sec" hidden>Fechar câmara</button></div>
+        <div class="campo largo"><label for="marcasDescricao">Descrição de cicatrizes ou tatuagens (opcional)</label>
+          <input id="marcasDescricao" name="marcasDescricao" maxlength="500" autocomplete="off" placeholder="Ex.: cicatriz de 4 cm no antebraço direito; tatuagem de âncora no ombro esquerdo"></div>
+      </div>
+      <datalist id="listaNac"><option value="Moçambicana"><option value="Tanzaniana"><option value="Malawiana"><option value="Zimbabweana"><option value="Sul-africana"><option value="Zambiana"><option value="Somali"><option value="Congolesa"><option value="Etíope"><option value="Chinesa"><option value="Paquistanesa"><option value="Indiana"><option value="Portuguesa"></datalist>
+
+      <div class="campo largo" id="selSec" hidden><label for="reclusoId">Recluso escolhido</label>
+        <input id="reclusoId" name="reclusoId" placeholder="Escolha um recluso na página Consultar reclusos" readonly>
+        <output id="selecionado" class="ajuda" for="reclusoId"></output></div>
+
+      <div class="campo largo"><label for="documento" id="docLbl">Documento</label>
+        <input id="documento" name="documento" type="file" accept="image/jpeg,image/png,application/pdf">
+        <span class="ajuda">Formatos aceites: PDF, JPEG ou PNG, até 5 MB.</span></div>
+      <div id="secMotivo" class="bloco largo" hidden>
+        <h3 id="tMotivo">Motivo</h3>
+        <p class="suave" id="ajudaMotivo"></p>
+        <div class="grelha">
+          <div class="campo" id="cxMotivoTipo"><label for="motivoTipo" id="lblMotivoTipo">Motivo</label><select id="motivoTipo" name="motivoTipo"></select></div>
+          <div class="campo"><label for="origemDestino">Origem ou destino</label><input id="origemDestino" name="origemDestino" maxlength="150" autocomplete="off"></div>
+          <div class="campo largo" id="cxPena" hidden><label for="pena" id="lblPena">Pena</label>
+            <input id="pena" name="pena" maxlength="300" autocomplete="off" placeholder="Ex.: 8 anos de prisão maior">
+            <span class="ajuda" id="ajudaPena"></span></div>
+          <div class="campo largo"><label for="motivo">Detalhe do motivo (opcional)</label><input id="motivo" name="motivo" maxlength="300" autocomplete="off" placeholder="Ex.: acórdão n.º 12/2026, decisão do juiz..."></div>
+        </div>
+      </div>
+    </div>
+    <div id="msg" class="mensagem" role="status" aria-live="polite"></div>
+    <div class="acoes topo-acoes"><button class="btn" id="registar">Registar movimentação</button></div>
+  </form>
+</main>
+<script src="js/api.js"></script><script src="js/reclusos.js"></script></body></html>

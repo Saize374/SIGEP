@@ -1,0 +1,271 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Perfil {
+  ADMIN
+  DIRETOR
+  AGENTE
+  CONSULTA
+}
+enum SituacaoRecluso {
+  PENDENTE_ADMISSAO
+  PRESENTE
+  SOLTO
+  TRANSFERIDO
+  EVADIDO
+  FALECIDO
+}
+enum SexoRecluso {
+  MASCULINO
+  FEMININO
+}
+// Situação jurídica do recluso.
+enum RegimeJuridico {
+  PREVENTIVO
+  CONDENADO
+}
+// Motivos de entrada e saída. Ver backend/utils/motivos.js
+enum MotivoMov {
+  PRIMARIO
+  REINCIDENTE
+  CONDENACAO_DETENCAO
+  REVOGACAO_LC
+  TRANSFERENCIA_ENTRADA
+  RECAPTURA
+  SEM_INFO_ENTRADA
+  OUTROS_ENTRADA
+  CUMPRIMENTO_PENA
+  ABSOLVICAO
+  TIR
+  PAGAMENTO_MULTA
+  CAUCAO
+  LIBERDADE_CONDICIONAL
+  AMNISTIA
+  INDULTO
+  PERDAO
+  PAGAMENTO_CUSTAS
+  ABSTENCAO
+  CONVERSAO
+  PAPP
+  TRANSFERENCIA_SAIDA
+  EVASAO
+  OBITO
+  SEM_INFO_SAIDA
+  OUTROS_SAIDA
+}
+// Tipos de fotografia do recluso (a frontal fica em Recluso.fotoDados; as outras em FotoRecluso).
+enum TipoFoto {
+  LATERAL_ESQUERDA
+  LATERAL_DIREITA
+  CICATRIZ_TATUAGEM
+}
+enum TipoMov {
+  ENTRADA
+  SOLTURA
+  TRANSFERENCIA_ENVIADA
+  TRANSFERENCIA_RECEBIDA
+}
+enum EstadoMov {
+  PENDENTE
+  CONFIRMADA
+  REJEITADA
+}
+
+model Estabelecimento {
+  id        Int       @id @default(autoincrement())
+  nome      String
+  provincia String?
+  blocos    Bloco[]
+  reclusos  Recluso[]
+  usuarios  Usuario[]
+}
+
+model Bloco {
+  id                Int             @id @default(autoincrement())
+  nome              String
+  estabelecimentoId Int
+  estabelecimento   Estabelecimento @relation(fields: [estabelecimentoId], references: [id])
+  celas             Cela[]
+}
+
+model Cela {
+  id         Int       @id @default(autoincrement())
+  codigo     String
+  capacidade Int       @default(10)
+  blocoId    Int
+  bloco      Bloco     @relation(fields: [blocoId], references: [id])
+  reclusos   Recluso[]
+}
+
+model Usuario {
+  id                Int             @id @default(autoincrement())
+  nome              String
+  username          String          @unique
+  senhaHash         String
+  perfil            Perfil
+  ativo             Boolean         @default(true)
+  // Bloqueio temporário após tentativas de login falhadas
+  falhasLogin       Int             @default(0)
+  bloqueadoAte      DateTime?
+  estabelecimentoId Int
+  estabelecimento   Estabelecimento @relation(fields: [estabelecimentoId], references: [id])
+  criadoEm          DateTime        @default(now())
+  registadas        Movimentacao[]  @relation("registante")
+  aprovadas         Movimentacao[]  @relation("aprovador")
+  auditorias        Auditoria[]
+}
+
+model Recluso {
+  id                Int             @id @default(autoincrement())
+  codigo            String          @unique
+  nome              String
+  dataNascimento    DateTime?
+  // Fotografia guardada no PostgreSQL (coluna bytea)
+  fotoNome          String?
+  fotoMime          String?
+  fotoDados         Bytes?
+  situacao          SituacaoRecluso @default(PENDENTE_ADMISSAO)
+  // 1. Identificação (ficha de cadastro)
+  alcunha           String?
+  bi                String?
+  nuit              String?
+  outroDoc          String?
+  pai               String?
+  mae               String?
+  naturalidade      String?
+  nacionalidade     String?
+  estadoCivil       String?
+  corPele           String?
+  dependentes       Int?
+  provincia         String?
+  distrito          String?
+  bairro            String?
+  rua               String?
+  quarteirao        String?
+  celula            String?
+  casaNumero        String?
+  telefones         String?
+  refFamiliar       String?
+  refContacto       String?
+  // 2. Internamento
+  numeroRegisto     String?
+  autoridadeInternar String?
+  pessoaAcompanhou  String?
+  dataDetencao      DateTime?
+  localDetencao     String?
+  circunstancias    String?
+  juizInternamento  String?
+  // Cicatrizes e tatuagens (descrição; a fotografia está em FotoRecluso)
+  marcasDescricao   String?
+  fotos             FotoRecluso[]
+  // Dados do recluso
+  sexo              SexoRecluso     @default(MASCULINO)
+  estrangeiro       Boolean         @default(false)
+  regime            RegimeJuridico  @default(PREVENTIVO)
+  estabelecimentoId Int
+  estabelecimento   Estabelecimento @relation(fields: [estabelecimentoId], references: [id])
+  celaId            Int?
+  cela              Cela?           @relation(fields: [celaId], references: [id])
+  criadoEm          DateTime        @default(now())
+  atualizadoEm      DateTime        @updatedAt
+  processos         Processo[]
+  movimentacoes     Movimentacao[]
+  documentos        Documento[]
+}
+
+model Processo {
+  id        Int     @id @default(autoincrement())
+  numero    String
+  tribunal  String?
+  crime     String?
+  pena      String?
+  // 3. Processo e julgamento
+  formaProcesso    String?
+  dataJulgamento   DateTime?
+  sentenca         String?
+  penaMulta        String?
+  dps              String?
+  dpsn             String?
+  autoridadeJulgou String?
+  juizJulgamento   String?
+  reclusoId Int
+  recluso   Recluso @relation(fields: [reclusoId], references: [id], onDelete: Cascade)
+}
+
+// Fotografias adicionais do recluso (lateral esquerda, lateral direita, cicatriz/tatuagem), guardadas no PostgreSQL.
+model FotoRecluso {
+  id        Int      @id @default(autoincrement())
+  reclusoId Int
+  recluso   Recluso  @relation(fields: [reclusoId], references: [id], onDelete: Cascade)
+  tipo      TipoFoto
+  nome      String
+  mime      String
+  dados     Bytes
+  criadoEm  DateTime @default(now())
+
+  @@unique([reclusoId, tipo])
+}
+
+model Movimentacao {
+  id            Int       @id @default(autoincrement())
+  tipo          TipoMov
+  estado        EstadoMov @default(PENDENTE)
+  reclusoId     Int
+  recluso       Recluso   @relation(fields: [reclusoId], references: [id], onDelete: Cascade)
+  origemDestino String?
+  motivoTipo    MotivoMov?  // motivo da entrada ou saída
+  motivo        String?     // detalhe em texto livre
+  pena          String?     // pena aplicada (para julgados/condenados)
+  registadoPorId Int
+  registadoPor  Usuario   @relation("registante", fields: [registadoPorId], references: [id])
+  aprovadoPorId Int?
+  aprovadoPor   Usuario?  @relation("aprovador", fields: [aprovadoPorId], references: [id])
+  criadoEm      DateTime  @default(now())
+  confirmadoEm  DateTime?
+  documentos    Documento[]
+
+  @@index([estado, confirmadoEm])
+}
+
+model Documento {
+  id             Int           @id @default(autoincrement())
+  reclusoId      Int
+  recluso        Recluso       @relation(fields: [reclusoId], references: [id], onDelete: Cascade)
+  movimentacaoId Int?
+  movimentacao   Movimentacao? @relation(fields: [movimentacaoId], references: [id], onDelete: Cascade)
+  tipo           String
+  nome           String
+  mime           String
+  tamanho        Int           @default(0)
+  // Conteúdo do ficheiro guardado no PostgreSQL (coluna bytea)
+  dados          Bytes?
+  criadoEm       DateTime      @default(now())
+}
+
+model Auditoria {
+  id         Int      @id @default(autoincrement())
+  usuarioId  Int?
+  usuario    Usuario? @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
+  acao       String
+  entidade   String
+  entidadeId Int?
+  detalhe    String?
+  ip         String?
+  criadoEm   DateTime @default(now())
+}
+
+// Tabela usada pelo connect-pg-simple (sessões de login). Gerida pelo Prisma para não haver "drift".
+model Sessao {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
+  @@map("sessoes")
+}

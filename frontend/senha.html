@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGEP - Alterar senha</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><a class="salto" href="#conteudo">Saltar para o conteúdo</a>
+<nav id="menu" class="menu"></nav>
+<main id="conteudo">
+  <header class="cabeca"><h1>Alterar senha</h1>
+    <p>Use pelo menos 10 caracteres, com letras e números. Não partilhe a sua senha com ninguém.</p></header>
+  <form id="formSenha" class="painel">
+    <div class="grelha">
+      <div class="campo largo"><label for="atual" class="obrig">Senha atual</label><input id="atual" type="password" autocomplete="current-password" required></div>
+      <div class="campo"><label for="nova" class="obrig">Nova senha</label><input id="nova" type="password" autocomplete="new-password" minlength="10" required></div>
+      <div class="campo"><label for="confirmar" class="obrig">Repetir a nova senha</label><input id="confirmar" type="password" autocomplete="new-password" minlength="10" required></div>
+    </div>
+    <div id="msg" class="mensagem" role="status" aria-live="polite"></div>
+    <div class="acoes topo-acoes"><button class="btn" id="gravar">Guardar nova senha</button></div>
+  </form>
+</main>
+<script src="js/api.js"></script><script src="js/senha.js"></script></body></html>

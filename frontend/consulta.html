@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGEP - Consultar reclusos</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><a class="salto" href="#conteudo">Saltar para o conteúdo</a>
+<nav id="menu" class="menu"></nav>
+<main id="conteudo">
+  <header class="cabeca"><h1>Consultar reclusos</h1>
+    <p>Pesquise por nome, código ou número de processo. Clique em «Ver ficha» para ver todos os dados.</p></header>
+
+  <section class="pesquisa-caixa" aria-labelledby="tPesquisa">
+    <h2 id="tPesquisa">Pesquisar</h2>
+    <form id="formPesquisa" role="search">
+      <div class="campo">
+        <label for="q">Nome, código ou nº de processo</label>
+        <input id="q" type="search" placeholder="Ex.: Silva, R-2026-001, 2026/00123" autocomplete="off">
+      </div>
+      <div class="acoes">
+        <button type="submit" class="btn btn-sec">Pesquisar</button>
+        <button type="button" id="limpar" class="btn btn-linha">Limpar</button>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="tLista">
+    <h2 id="tLista" class="titulo-sec">Resultados</h2>
+    <div class="tabela-caixa"><table id="lista">
+      <thead><tr>
+        <th scope="col"><span class="rotulo-oculto">Foto</span></th>
+        <th scope="col">Código</th>
+        <th scope="col">Nome</th>
+        <th scope="col">Situação</th>
+        <th scope="col">Situação jurídica</th>
+        <th scope="col">Ações</th>
+      </tr></thead>
+      <tbody></tbody></table></div>
+    <div id="msgLista" class="mensagem" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<script src="js/api.js"></script><script src="js/consulta.js"></script></body></html>
